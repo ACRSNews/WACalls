@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WA Calls — Take Action for Washington</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #1a5c38;
+    --green-mid: #2d7a4f;
+    --green-light: #e8f4ee;
+    --green-muted: #c6dfd0;
+    --amber: #c97a1a;
+    --amber-light: #fdf3e3;
+    --red: #b83232;
+    --red-light: #fbeaea;
+    --blue: #1a4a7a;
+    --blue-light: #e8f0fb;
+    --ink: #1c1c1c;
+    --ink-mid: #4a4a4a;
+    --ink-muted: #787878;
+    --paper: #fafaf8;
+    --paper-mid: #f0efe9;
+    --paper-warm: #e8e6df;
+    --border: #d4d2ca;
+    --serif: 'Libre Baskerville', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--green);
+    color: white;
+    padding: 0 1.5rem;
+    border-bottom: 3px solid var(--amber);
+  }
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 0;
+    gap: 1rem;
+  }
+  .logo {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+  .logo-eyebrow {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.7;
+    font-weight: 500;
+  }
+  .logo-name {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: white;
+    letter-spacing: -0.3px;
+  }
+  .logo-name span { color: var(--amber); }
+
+  .zip-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 6px;
+    padding: 6px 10px;
+    flex-shrink: 0;
+  }
+  .zip-bar label {
+    font-size: 12px;
+    opacity: 0.8;
+    white-space: nowrap;
+  }
+  .zip-bar input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    width: 70px;
+    font-size: 14px;
+    font-family: var(--sans);
+  }
+  .zip-bar input::placeholder { opacity: 0.5; }
+  .zip-btn {
+    background: var(--amber);
+    border: none;
+    color: white;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .zip-btn:hover { background: #b5691a; }
+
+  /* LAYOUT */
+  .layout {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1.5rem;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  /* SIDEBAR */
+  .sidebar { display: flex; flex-direction: column; gap: 1rem; }
+
+  .reps-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .reps-card-head {
+    background: var(--green-light);
+    border-bottom: 1px solid var(--green-muted);
+    padding: 10px 14px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--green);
+  }
+  .rep-item {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--paper-mid);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .rep-item:last-child { border-bottom: none; }
+  .rep-name { font-weight: 600; font-size: 13px; color: var(--ink); }
+  .rep-role { font-size: 11px; color: var(--ink-muted); }
+  .rep-phone {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--green);
+    text-decoration: none;
+    margin-top: 3px;
+    display: inline-block;
+  }
+  .rep-phone:hover { text-decoration: underline; }
+  .rep-party-D { color: #1a4a7a; }
+  .rep-party-R { color: #8b1a1a; }
+
+  .news-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .news-card-head {
+    background: var(--amber-light);
+    border-bottom: 1px solid #e8c97a;
+    padding: 10px 14px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--amber);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .news-live-dot {
+    width: 7px; height: 7px;
+    background: var(--amber);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+  .news-body { padding: 12px 14px; }
+  .news-item {
+    font-size: 12.5px;
+    line-height: 1.5;
+    color: var(--ink-mid);
+    padding: 8px 0;
+    border-bottom: 1px solid var(--paper-mid);
+  }
+  .news-item:last-child { border-bottom: none; }
+  .news-item b { color: var(--ink); font-weight: 600; }
+  .news-loading {
+    font-size: 12px;
+    color: var(--ink-muted);
+    font-style: italic;
+    padding: 1rem 0;
+    text-align: center;
+  }
+  .news-refresh {
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 4px 10px;
+    font-size: 11px;
+    cursor: pointer;
+    color: var(--ink-mid);
+    width: 100%;
+    margin-top: 10px;
+    font-family: var(--sans);
+  }
+  .news-refresh:hover { background: var(--paper-mid); }
+
+  /* MAIN CONTENT */
+  .main { display: flex; flex-direction: column; gap: 0; }
+
+  .page-intro {
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 1rem;
+  }
+  .page-intro h1 {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    color: var(--ink);
+    margin-bottom: 4px;
+  }
+  .page-intro p {
+    font-size: 13.5px;
+    color: var(--ink-muted);
+    max-width: 600px;
+  }
+
+  /* ISSUE FILTER TABS */
+  .filter-tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+  }
+  .filter-tab {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: white;
+    color: var(--ink-mid);
+    transition: all 0.15s;
+  }
+  .filter-tab:hover { background: var(--paper-mid); }
+  .filter-tab.active {
+    background: var(--green);
+    color: white;
+    border-color: var(--green);
+  }
+
+  /* ISSUE CARDS */
+  .issue-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 1rem;
+    transition: box-shadow 0.15s;
+  }
+  .issue-card:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+
+  .issue-header {
+    padding: 14px 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .urgency-badge {
+    flex-shrink: 0;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 3px;
+    margin-top: 2px;
+  }
+  .urgency-urgent { background: var(--red-light); color: var(--red); }
+  .urgency-active { background: var(--amber-light); color: var(--amber); }
+  .urgency-thanks { background: var(--green-light); color: var(--green); }
+  .urgency-ongoing { background: var(--blue-light); color: var(--blue); }
+
+  .issue-title-block { flex: 1; }
+  .issue-title {
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.3;
+    margin-bottom: 3px;
+  }
+  .issue-subtitle {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+  }
+  .issue-chevron {
+    flex-shrink: 0;
+    color: var(--ink-muted);
+    font-size: 14px;
+    margin-top: 3px;
+    transition: transform 0.2s;
+  }
+  .issue-card.expanded .issue-chevron { transform: rotate(90deg); }
+
+  .issue-body { display: none; }
+  .issue-card.expanded .issue-body { display: block; }
+
+  .issue-tabs {
+    display: flex;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--paper-mid);
+  }
+  .issue-tab {
+    padding: 8px 16px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    border-right: 1px solid var(--border);
+    color: var(--ink-mid);
+    transition: background 0.1s;
+  }
+  .issue-tab:hover { background: var(--paper-warm); }
+  .issue-tab.active {
+    background: white;
+    color: var(--green);
+    font-weight: 600;
+  }
+
+  .issue-panel { padding: 18px; display: none; }
+  .issue-panel.active { display: block; }
+
+  .context-text {
+    font-size: 13.5px;
+    line-height: 1.75;
+    color: var(--ink-mid);
+  }
+  .context-text p { margin-bottom: 0.75rem; }
+  .context-text p:last-child { margin-bottom: 0; }
+  .context-text strong { color: var(--ink); font-weight: 600; }
+
+  .call-target {
+    background: var(--paper-mid);
+    border-radius: 6px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    border-left: 3px solid var(--green);
+  }
+  .call-target-name {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--green);
+    margin-bottom: 4px;
+  }
+
+  .script-box {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 14px 16px;
+    font-size: 13.5px;
+    line-height: 1.8;
+    color: var(--ink);
+    font-family: var(--serif);
+    font-style: italic;
+    margin-bottom: 12px;
+    position: relative;
+  }
+  .script-box::before {
+    content: '"';
+    font-size: 3rem;
+    color: var(--green-muted);
+    position: absolute;
+    top: -8px;
+    left: 8px;
+    font-family: var(--serif);
+    line-height: 1;
+  }
+  .script-box .fill-in {
+    background: var(--amber-light);
+    border-bottom: 1px dashed var(--amber);
+    padding: 0 2px;
+    font-style: normal;
+    color: var(--amber);
+  }
+
+  .script-note {
+    font-size: 12px;
+    color: var(--ink-muted);
+    font-style: italic;
+    margin-bottom: 14px;
+  }
+
+  .call-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--green);
+    color: white;
+    border: none;
+    padding: 9px 18px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: var(--sans);
+    text-decoration: none;
+    transition: background 0.15s;
+  }
+  .call-btn:hover { background: var(--green-mid); }
+  .call-btn .phone-icon { font-size: 14px; }
+
+  .who-picks-up {
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-top: 8px;
+  }
+
+  /* STATUS COUNTER */
+  .status-bar {
+    background: var(--green);
+    color: white;
+    padding: 8px 1.5rem;
+    text-align: center;
+    font-size: 12.5px;
+    letter-spacing: 0.3px;
+  }
+  .status-bar span { opacity: 0.8; }
+  .status-bar strong { font-weight: 600; }
+
+  /* FOOTER */
+  footer {
+    background: var(--paper-warm);
+    border-top: 1px solid var(--border);
+    padding: 1.5rem;
+    text-align: center;
+    font-size: 12px;
+    color: var(--ink-muted);
+    margin-top: 2rem;
+  }
+  footer a { color: var(--green); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  /* MODAL for call logging */
+  .modal-bg {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    background: white;
+    border-radius: 10px;
+    padding: 24px;
+    max-width: 420px;
+    width: 90%;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+  }
+  .modal h2 { font-family: var(--serif); font-size: 1.15rem; margin-bottom: 10px; }
+  .modal p { font-size: 13px; color: var(--ink-mid); margin-bottom: 16px; }
+  .modal-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .modal-btn {
+    padding: 8px 14px;
+    border-radius: 5px;
+    font-size: 13px;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--paper-mid);
+    font-family: var(--sans);
+    color: var(--ink);
+  }
+  .modal-btn:hover { background: var(--paper-warm); }
+  .modal-btn.primary {
+    background: var(--green);
+    color: white;
+    border-color: var(--green);
+  }
+  .modal-btn.primary:hover { background: var(--green-mid); }
+
+  /* ZIP RESULT */
+  .zip-result {
+    background: var(--green-light);
+    border: 1px solid var(--green-muted);
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 12.5px;
+    color: var(--green);
+    margin-bottom: 10px;
+    display: none;
+  }
+  .zip-result.visible { display: block; }
+  .zip-result strong { font-weight: 600; }
+
+  @media (max-width: 720px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { order: 2; }
+    .main { order: 1; }
+    .header-inner { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <span class="logo-eyebrow">Civic Action</span>
+      <span class="logo-name">WA <span>Calls</span></span>
+    </div>
+    <div class="zip-bar">
+      <label>Your ZIP:</label>
+      <input type="text" id="zip-input" placeholder="98101" maxlength="5" inputmode="numeric">
+      <button class="zip-btn" onclick="lookupZip()">Find Reps</button>
+    </div>
+  </div>
+</header>
+
+<!-- STATUS BAR -->
+<div class="status-bar">
+  <span>Washington State civic action — </span>
+  <strong id="issue-count">6 active issues</strong>
+  <span> need your voice right now.</span>
+</div>
+
+<!-- MAIN LAYOUT -->
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+
+    <!-- ZIP RESULT -->
+    <div class="zip-result" id="zip-result"></div>
+
+    <!-- REPS CARD -->
+    <div class="reps-card">
+      <div class="reps-card-head">Your representatives</div>
+      <div id="reps-list">
+        <!-- Statewide defaults shown until ZIP entered -->
+        <div class="rep-item">
+          <span class="rep-name">Gov. Bob Ferguson</span>
+          <span class="rep-role rep-party-D">Governor of Washington</span>
+          <a class="rep-phone" href="tel:+13606028000">(360) 902-4111</a>
+        </div>
+        <div class="rep-item">
+          <span class="rep-name">AG Nick Brown</span>
+          <span class="rep-role rep-party-D">Attorney General</span>
+          <a class="rep-phone" href="tel:+18005514636">(800) 551-4636</a>
+        </div>
+        <div class="rep-item">
+          <span class="rep-name">Sen. Maria Cantwell</span>
+          <span class="rep-role rep-party-D">U.S. Senator</span>
+          <a class="rep-phone" href="tel:+12026922621">(202) 224-3441</a>
+        </div>
+        <div class="rep-item">
+          <span class="rep-name">Sen. Patty Murray</span>
+          <span class="rep-role rep-party-D">U.S. Senator</span>
+          <a class="rep-phone" href="tel:+12026244239">(202) 224-2621</a>
+        </div>
+        <div class="rep-item" style="background: var(--paper-mid);">
+          <span style="font-size:12px; color: var(--ink-muted);">Enter your ZIP above to find your city council members, state house &amp; senate reps.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- LIVE NEWS CARD -->
+    <div class="news-card">
+      <div class="news-card-head">
+        <span>WA News &amp; Context</span>
+        <span class="news-live-dot"></span>
+      </div>
+      <div class="news-body">
+        <div id="news-content" class="news-loading">Loading Washington news...</div>
+        <button class="news-refresh" onclick="loadNews()">Refresh news</button>
+      </div>
+    </div>
+
+  </aside>
+
+  <!-- MAIN ISSUES -->
+  <main class="main">
+    <div class="page-intro">
+      <h1>Make your voice heard in Washington State.</h1>
+      <p>Each issue below has context, a call script, and direct phone numbers. Calls take 2 minutes and are far more effective than emails or petitions. Staff tally every call.</p>
+    </div>
+
+    <!-- FILTER TABS -->
+    <div class="filter-tabs" id="filter-tabs">
+      <button class="filter-tab active" data-filter="all" onclick="filterIssues('all', this)">All issues</button>
+      <button class="filter-tab" data-filter="urgent" onclick="filterIssues('urgent', this)">Urgent</button>
+      <button class="filter-tab" data-filter="immigration" onclick="filterIssues('immigration', this)">Immigration</button>
+      <button class="filter-tab" data-filter="housing" onclick="filterIssues('housing', this)">Housing</button>
+      <button class="filter-tab" data-filter="environment" onclick="filterIssues('environment', this)">Environment</button>
+      <button class="filter-tab" data-filter="economic" onclick="filterIssues('economic', this)">Economic justice</button>
+      <button class="filter-tab" data-filter="thanks" onclick="filterIssues('thanks', this)">Say thanks</button>
+    </div>
+
+    <!-- ISSUES CONTAINER -->
+    <div id="issues-container"></div>
+
+  </main>
+</div>
+
+<!-- CALL LOG MODAL -->
+<div class="modal-bg" id="modal-bg" onclick="closeModalOnBg(event)">
+  <div class="modal">
+    <h2>How did the call go?</h2>
+    <p>Logging your call helps us track engagement. What happened?</p>
+    <div class="modal-btns">
+      <button class="modal-btn primary" onclick="logCall('contacted')">Reached someone</button>
+      <button class="modal-btn" onclick="logCall('voicemail')">Left voicemail</button>
+      <button class="modal-btn" onclick="logCall('busy')">Line was busy</button>
+      <button class="modal-btn" onclick="closeModal()">Skip</button>
+    </div>
+  </div>
+</div>
+
+<footer>
+  WA Calls is an independent civic action tool for Washington residents. &nbsp;|&nbsp;
+  Not affiliated with any political party or campaign. &nbsp;|&nbsp;
+  Inspired by <a href="https://5calls.org" target="_blank">5calls.org</a> &nbsp;|&nbsp;
+  <a href="mailto:feedback@example.com">Send feedback</a>
+</footer>
+
+<script>
+// ─── DATA ─────────────────────────────────────────────────────────────────────
+
+const ISSUES = [
+  {
+    id: "dol-ice",
+    category: "immigration",
+    urgency: "urgent",
+    urgencyLabel: "Urgent",
+    title: "Stop WA DOL from sharing data with ICE",
+    subtitle: "Driver's license & ID records — protect immigrant privacy",
+    context: `
+      <p>Washington State's Department of Licensing (DOL) holds driver's license and ID records for millions of residents, including undocumented immigrants who received licenses under the 2019 Keep Washington Working Act.</p>
+      <p><strong>The threat:</strong> The Trump administration has pushed federal agencies and states to share databases with ICE for immigration enforcement. There is active pressure on Washington's DOL to provide access to these records — potentially exposing people who trusted the state with their information.</p>
+      <p>Governor Ferguson and Attorney General Brown have both signaled intent to resist federal overreach, but we need to make clear that constituents are watching and expect action. The Keep Washington Working Act prohibits using state resources for immigration enforcement — but enforcement of that law matters.</p>
+      <p><strong>What you're asking:</strong> That the Governor issue an executive order explicitly prohibiting DOL from voluntarily sharing data with ICE, and that the AG defend any legal challenges.</p>
+    `,
+    scripts: [
+      {
+        target: "Governor Bob Ferguson's Office",
+        phone: "(360) 902-4111",
+        script: `Hello, my name is <span class="fill-in">[your name]</span> and I'm a constituent calling from <span class="fill-in">[your city]</span>. I'm calling to urge Governor Ferguson to issue an executive order explicitly prohibiting the Department of Licensing from voluntarily sharing driver's license and ID data with ICE or any federal immigration enforcement agency. Washington passed the Keep Washington Working Act to protect our immigrant neighbors, and we need the Governor to make that protection real and enforceable right now. Will you pass that message along?`,
+        note: "Staff will take your name, city, and position. You don't need to say more than this."
+      },
+      {
+        target: "Your State Senator",
+        phone: null,
+        script: `Hi, I'm <span class="fill-in">[your name]</span> from <span class="fill-in">[your city]</span>. I'm calling to ask Senator <span class="fill-in">[name]</span> to support legislation that explicitly prohibits Washington state agencies, including the DOL, from voluntarily sharing records with federal immigration enforcement. Our state made a promise to immigrant residents when we issued driver's licenses — I want my senator on record protecting that promise.`,
+        note: "Enter your ZIP above to find your state senator's contact info."
+      }
+    ]
+  },
+  {
+    id: "housing",
+    category: "housing",
+    urgency: "active",
+    urgencyLabel: "Active",
+    title: "Affordable housing — demand action at city & state level",
+    subtitle: "Zoning reform, tenant protections, and anti-displacement funding",
+    context: `
+      <p>Washington is in a severe housing crisis. The Seattle metro area has seen rents rise over 30% in five years, and displacement is devastating low-income communities, communities of color, and immigrant families.</p>
+      <p><strong>State level:</strong> The legislature has passed some zoning reform (HB 1110, allowing duplexes statewide) but implementation is slow and tenant protections remain weak. Rent stabilization bills keep stalling in committee.</p>
+      <p><strong>City level:</strong> Seattle City Council is making decisions right now on the Comprehensive Plan update, which will shape where density is allowed for the next 20 years. Advocates want density near transit corridors paired with anti-displacement protections — not just upzoning that benefits developers.</p>
+      <p><strong>What you're asking for:</strong> Rent stabilization legislation, stronger just-cause eviction protections, and that Comprehensive Plan updates include meaningful anti-displacement requirements.</p>
+    `,
+    scripts: [
+      {
+        target: "Governor Ferguson's Office",
+        phone: "(360) 902-4111",
+        script: `Hello, my name is <span class="fill-in">[your name]</span> and I'm calling from <span class="fill-in">[your city]</span>. I'm urging Governor Ferguson to prioritize rent stabilization and anti-displacement protections in the next legislative session. Thousands of Washington families are one rent increase away from homelessness. We need the Governor's office leading on this — not just zoning reform that helps developers. Please pass along my support for meaningful tenant protections.`,
+        note: "You can also mention any specific bills you're aware of."
+      },
+      {
+        target: "Seattle City Council (if in Seattle)",
+        phone: "(206) 684-8888",
+        script: `Hi, I'm <span class="fill-in">[your name]</span> from <span class="fill-in">[neighborhood]</span>. I'm calling about the Comprehensive Plan update. I want my councilmember to know I support increased density near transit, but only if it comes with strong anti-displacement requirements, affordable unit mandates, and funding for community land trusts. Please don't let this plan benefit developers at the expense of the people who already live here.`,
+        note: "This number routes to all council offices. Ask for your specific district office."
+      }
+    ]
+  },
+  {
+    id: "environment-state",
+    category: "environment",
+    urgency: "active",
+    urgencyLabel: "Active",
+    title: "Defend Washington's environmental regulations",
+    subtitle: "Climate Commitment Act, clean water rules, and carbon market integrity",
+    context: `
+      <p>Washington's Climate Commitment Act (CCA) created one of the most ambitious carbon cap-and-invest programs in the country, generating billions for clean energy, transit, and wildfire response. It is now under sustained political and legal attack.</p>
+      <p><strong>The threat:</strong> Industry groups and some legislators are pushing to weaken or repeal the CCA. The federal administration is also challenging state authority over environmental rules, including clean water standards and vehicle emissions standards.</p>
+      <p><strong>Local angle:</strong> Cities across Washington are adopting building electrification codes and banning new gas hookups — these are also under pressure from preemption bills in Olympia.</p>
+      <p><strong>What you're asking:</strong> That your legislators defend the CCA, oppose any weakening amendments, and that the Governor maintain Washington's vehicle emissions authority under the Clean Air Act waiver.</p>
+    `,
+    scripts: [
+      {
+        target: "Your State Legislators",
+        phone: null,
+        script: `Hello, my name is <span class="fill-in">[your name]</span> and I'm a constituent from <span class="fill-in">[your city]</span>. I'm calling to urge Senator/Representative <span class="fill-in">[name]</span> to oppose any legislation that would weaken, delay, or repeal the Climate Commitment Act. This program is funding clean energy jobs and wildfire response across our state. I also want my legislator on record opposing federal preemption of Washington's clean water and vehicle emissions standards. Our right to protect our own environment matters.`,
+        note: "Find your state legislators by entering your ZIP above."
+      },
+      {
+        target: "Governor Ferguson",
+        phone: "(360) 902-4111",
+        script: `Hi, I'm <span class="fill-in">[your name]</span> from <span class="fill-in">[your city]</span>. I'm calling to urge Governor Ferguson to defend Washington's environmental authority against federal overreach — specifically our vehicle emissions waiver and our right to enforce clean water standards stronger than federal minimums. Washington has led on climate. Please don't let that leadership be rolled back.`,
+        note: ""
+      }
+    ]
+  },
+  {
+    id: "environment-city",
+    category: "environment",
+    urgency: "ongoing",
+    urgencyLabel: "Ongoing",
+    title: "Push Seattle & local cities on building electrification",
+    subtitle: "Support bans on new gas hookups and building decarbonization timelines",
+    context: `
+      <p>Buildings account for about a quarter of Seattle's greenhouse gas emissions. The fastest way to cut that is by phasing out gas appliances in new and existing buildings and shifting to electric heat pumps, stoves, and water heaters.</p>
+      <p>Seattle has adopted some electrification requirements for new construction, but the timeline for existing buildings remains vague. Other Puget Sound cities like Bellevue and Kirkland are watching Seattle's lead.</p>
+      <p>Utility companies and gas industry lobbyists are actively pressuring cities to slow down or weaken these requirements. Your call helps counter that lobbying pressure with constituent voices.</p>
+    `,
+    scripts: [
+      {
+        target: "Seattle Mayor's Office",
+        phone: "(206) 684-4000",
+        script: `Hello, my name is <span class="fill-in">[your name]</span> and I live in Seattle. I'm calling to urge Mayor <span class="fill-in">[name]</span> to move faster on building decarbonization — specifically to set a clear timeline for phasing out gas appliances in existing buildings and to resist any rollback of the new construction electrification requirements. The climate doesn't wait for slow policy timelines.`,
+        note: "You can adapt this for Bellevue at (425) 452-6800, Tacoma at (253) 591-5100, or your own city hall."
+      }
+    ]
+  },
+  {
+    id: "income-tax",
+    category: "economic",
+    urgency: "active",
+    urgencyLabel: "Active",
+    title: "Support a progressive state income tax",
+    subtitle: "Washington has the most regressive tax system in the US — it's time to fix it",
+    context: `
+      <p>Washington State has no income tax and relies heavily on sales tax, which takes a far larger share of income from low- and middle-income families than from wealthy residents. By most analyses, Washington has the most regressive state tax structure in the country.</p>
+      <p>The state Supreme Court upheld the capital gains tax in 2023, opening a legal pathway for more progressive revenue. Advocates are now pushing for a wealth tax and/or a graduated income tax — but both face deep political resistance and would likely require a constitutional amendment.</p>
+      <p><strong>Near-term asks:</strong> Expansion of the Working Families Tax Credit, extending the capital gains tax to cover more forms of investment income, and blocking any regressive cuts (like sales tax increases to replace other revenue).</p>
+    `,
+    scripts: [
+      {
+        target: "Your State Representative",
+        phone: null,
+        script: `Hi, I'm <span class="fill-in">[your name]</span> calling from <span class="fill-in">[your city]</span>. I'm asking Representative <span class="fill-in">[name]</span> to support progressive revenue measures in the next session — specifically expanding the Working Families Tax Credit and exploring a wealth tax or graduated income tax. Washington's tax system is the most regressive in the country and it's making inequality worse. I want my representative on record supporting tax fairness.`,
+        note: "Enter your ZIP to find your state house rep."
+      },
+      {
+        target: "Governor Ferguson",
+        phone: "(360) 902-4111",
+        script: `Hello, I'm <span class="fill-in">[your name]</span> from <span class="fill-in">[your city]</span>. I'm calling to urge Governor Ferguson to make tax fairness a priority — specifically to support expansion of the Working Families Tax Credit and to use his bully pulpit to push for more progressive revenue options. Washington families earning minimum wage pay a higher share of their income in taxes than millionaires. That's not right and the Governor should say so.`,
+        note: ""
+      }
+    ]
+  },
+  {
+    id: "thanks-ag",
+    category: ["immigration", "environment"],
+    urgency: "thanks",
+    urgencyLabel: "Say thanks",
+    title: "Thank AG Nick Brown for defending WA against federal overreach",
+    subtitle: "The AG has joined multi-state lawsuits protecting immigrants and environmental law",
+    context: `
+      <p>Attorney General Nick Brown has joined coalitions of state AGs challenging several federal actions that threaten Washington residents — including efforts to restrict birthright citizenship, rollbacks of environmental protections, and attempts to cut federal funding to sanctuary jurisdictions.</p>
+      <p>Positive calls matter. Elected officials' offices track supportive calls too, and they encourage officials to keep taking political risks on behalf of constituents. This call takes under two minutes.</p>
+    `,
+    scripts: [
+      {
+        target: "Attorney General Nick Brown",
+        phone: "(360) 753-6200",
+        script: `Hello, my name is <span class="fill-in">[your name]</span> and I'm a Washington resident calling from <span class="fill-in">[your city]</span>. I'm calling to thank Attorney General Brown for defending Washington state against federal overreach — specifically for joining lawsuits protecting immigrant communities and our environmental rules. This work matters and I want the AG to know his constituents are paying attention and are grateful. Thank you.`,
+        note: "Positive calls are just as important as complaint calls. Keep it brief and warm."
+      }
+    ]
+  }
+];
+
+// ─── ZIP / REP LOOKUP ─────────────────────────────────────────────────────────
+// Hardcoded district mappings — expandable. Covers major WA ZIP ranges.
+// Format: [zipStart, zipEnd, district, senators, reps, city]
+const ZIP_DATA = [
+  // Seattle - various districts
+  { zips: ["98101","98102","98103","98104","98105","98109","98112","98115","98119","98121","98122","98125","98133","98144","98177","98199"],
+    district: "Seattle", ld: 43,
+    stateSen: { name: "Sen. Jamie Pedersen", party: "D", phone: "(360) 786-7628" },
+    stateRep1: { name: "Rep. Nicole Macri", party: "D", phone: "(360) 786-7818" },
+    stateRep2: { name: "Rep. Kirsten Harris-Talley", party: "D", phone: "(360) 786-7860" },
+    cityCouncil: { name: "Seattle City Council", phone: "(206) 684-8888" },
+    mayor: { name: "Mayor Bruce Harrell", phone: "(206) 684-4000" }
+  },
+  { zips: ["98106","98108","98116","98126","98134","98136","98146"],
+    district: "West Seattle / SW Seattle", ld: 34,
+    stateSen: { name: "Sen. Joe Nguyen", party: "D", phone: "(360) 786-7667" },
+    stateRep1: { name: "Rep. Tina Orwall", party: "D", phone: "(360) 786-7834" },
+    stateRep2: { name: "Rep. Mia Gregerson", party: "D", phone: "(360) 786-7946" },
+    cityCouncil: { name: "Seattle City Council", phone: "(206) 684-8888" },
+    mayor: { name: "Mayor Bruce Harrell", phone: "(206) 684-4000" }
+  },
+  { zips: ["98118","98178","98168"],
+    district: "SE Seattle / Rainier Valley", ld: 37,
+    stateSen: { name: "Sen. Rebecca Saldaña", party: "D", phone: "(360) 786-7688" },
+    stateRep1: { name: "Rep. Sharon Tomiko Santos", party: "D", phone: "(360) 786-7944" },
+    stateRep2: { name: "Rep. Chipalo Street", party: "D", phone: "(360) 786-7826" },
+    cityCouncil: { name: "Seattle City Council", phone: "(206) 684-8888" },
+    mayor: { name: "Mayor Bruce Harrell", phone: "(206) 684-4000" }
+  },
+  // Bellevue
+  { zips: ["98004","98005","98006","98007","98008"],
+    district: "Bellevue", ld: 41,
+    stateSen: { name: "Sen. Lisa Wellman", party: "D", phone: "(360) 786-7641" },
+    stateRep1: { name: "Rep. My-Linh Thai", party: "D", phone: "(360) 786-7958" },
+    stateRep2: { name: "Rep. Tana Senn", party: "D", phone: "(360) 786-7802" },
+    cityCouncil: { name: "Bellevue City Council", phone: "(425) 452-6800" },
+    mayor: { name: "Mayor Lynne Robinson", phone: "(425) 452-6800" }
+  },
+  // Tacoma
+  { zips: ["98401","98402","98403","98404","98405","98406","98407","98408","98409","98418","98421","98422","98424","98444","98445","98446","98447"],
+    district: "Tacoma", ld: 27,
+    stateSen: { name: "Sen. Yasmin Trudeau", party: "D", phone: "(360) 786-7618" },
+    stateRep1: { name: "Rep. Jake Fey", party: "D", phone: "(360) 786-7974" },
+    stateRep2: { name: "Rep. Mari Leavitt", party: "D", phone: "(360) 786-7940" },
+    cityCouncil: { name: "Tacoma City Council", phone: "(253) 591-5100" },
+    mayor: { name: "Mayor Victoria Woodards", phone: "(253) 591-5100" }
+  },
+  // Spokane
+  { zips: ["99201","99202","99203","99204","99205","99206","99207","99208","99212","99216","99217","99218","99223","99224"],
+    district: "Spokane", ld: 3,
+    stateSen: { name: "Sen. Andy Billig", party: "D", phone: "(360) 786-7604" },
+    stateRep1: { name: "Rep. Marcus Riccelli", party: "D", phone: "(360) 786-7888" },
+    stateRep2: { name: "Rep. Timm Ormsby", party: "D", phone: "(360) 786-7990" },
+    cityCouncil: { name: "Spokane City Council", phone: "(509) 625-6250" },
+    mayor: { name: "Mayor Lisa Brown", phone: "(509) 625-6250" }
+  },
+  // Olympia
+  { zips: ["98501","98502","98503","98506","98512","98513"],
+    district: "Olympia / Thurston County", ld: 22,
+    stateSen: { name: "Sen. Sam Hunt", party: "D", phone: "(360) 786-7716" },
+    stateRep1: { name: "Rep. Beth Doglio", party: "D", phone: "(360) 786-7916" },
+    stateRep2: { name: "Rep. Jessica Bateman", party: "D", phone: "(360) 786-7992" },
+    cityCouncil: { name: "Olympia City Council", phone: "(360) 753-8447" },
+    mayor: { name: "Mayor Dontus Baxter", phone: "(360) 753-8447" }
+  },
+  // Everett / Snohomish
+  { zips: ["98201","98203","98204","98208","98012","98020","98036","98043","98087"],
+    district: "Everett / Snohomish", ld: 38,
+    stateSen: { name: "Sen. June Robinson", party: "D", phone: "(360) 786-7614" },
+    stateRep1: { name: "Rep. Emily Wicks", party: "D", phone: "(360) 786-7818" },
+    stateRep2: { name: "Rep. Mary Fosse", party: "D", phone: "(360) 786-7856" },
+    cityCouncil: { name: "Everett City Council", phone: "(425) 257-8700" },
+    mayor: null
+  },
+  // Redmond / Kirkland / Eastside
+  { zips: ["98052","98053","98033","98034"],
+    district: "Redmond / Kirkland", ld: 45,
+    stateSen: { name: "Sen. Manka Dhingra", party: "D", phone: "(360) 786-7756" },
+    stateRep1: { name: "Rep. Roger Goodman", party: "D", phone: "(360) 786-7878" },
+    stateRep2: { name: "Rep. Larry Springer", party: "D", phone: "(360) 786-7822" },
+    cityCouncil: { name: "Kirkland City Council", phone: "(425) 587-3001" },
+    mayor: null
+  }
+];
+
+function findDistrictByZip(zip) {
+  for (const d of ZIP_DATA) {
+    if (d.zips.includes(zip)) return d;
+  }
+  return null;
+}
+
+function lookupZip() {
+  const zip = document.getElementById('zip-input').value.trim();
+  if (zip.length !== 5 || !/^\d+$/.test(zip)) {
+    alert("Please enter a valid 5-digit ZIP code.");
+    return;
+  }
+
+  const district = findDistrictByZip(zip);
+  const resultEl = document.getElementById('zip-result');
+  const repsList = document.getElementById('reps-list');
+
+  if (!district) {
+    resultEl.innerHTML = `ZIP <strong>${zip}</strong> not in our database yet. Showing statewide offices. <a href="https://app.leg.wa.gov/districtfinder/" target="_blank" style="color:var(--green)">Find your district →</a>`;
+    resultEl.classList.add('visible');
+    return;
+  }
+
+  resultEl.innerHTML = `Showing reps for ZIP <strong>${zip}</strong> — <strong>${district.district}</strong>, LD ${district.ld}`;
+  resultEl.classList.add('visible');
+
+  let html = `
+    <div class="rep-item">
+      <span class="rep-name">Gov. Bob Ferguson</span>
+      <span class="rep-role rep-party-D">Governor of Washington</span>
+      <a class="rep-phone" href="tel:+13609024111">(360) 902-4111</a>
+    </div>
+    <div class="rep-item">
+      <span class="rep-name">AG Nick Brown</span>
+      <span class="rep-role rep-party-D">Attorney General</span>
+      <a class="rep-phone" href="tel:+13607536200">(360) 753-6200</a>
+    </div>`;
+
+  if (district.stateSen) {
+    html += `<div class="rep-item">
+      <span class="rep-name">${district.stateSen.name}</span>
+      <span class="rep-role rep-party-${district.stateSen.party}">WA State Senator, LD ${district.ld}</span>
+      <a class="rep-phone" href="tel:+1${district.stateSen.phone.replace(/\D/g,'')}">${district.stateSen.phone}</a>
+    </div>`;
+  }
+  if (district.stateRep1) {
+    html += `<div class="rep-item">
+      <span class="rep-name">${district.stateRep1.name}</span>
+      <span class="rep-role rep-party-${district.stateRep1.party}">WA State Rep, LD ${district.ld} pos. 1</span>
+      <a class="rep-phone" href="tel:+1${district.stateRep1.phone.replace(/\D/g,'')}">${district.stateRep1.phone}</a>
+    </div>`;
+  }
+  if (district.stateRep2) {
+    html += `<div class="rep-item">
+      <span class="rep-name">${district.stateRep2.name}</span>
+      <span class="rep-role rep-party-${district.stateRep2.party}">WA State Rep, LD ${district.ld} pos. 2</span>
+      <a class="rep-phone" href="tel:+1${district.stateRep2.phone.replace(/\D/g,'')}">${district.stateRep2.phone}</a>
+    </div>`;
+  }
+  if (district.mayor) {
+    html += `<div class="rep-item">
+      <span class="rep-name">${district.mayor.name}</span>
+      <span class="rep-role">Mayor</span>
+      <a class="rep-phone" href="tel:+1${district.mayor.phone.replace(/\D/g,'')}">${district.mayor.phone}</a>
+    </div>`;
+  }
+  if (district.cityCouncil) {
+    html += `<div class="rep-item">
+      <span class="rep-name">${district.cityCouncil.name}</span>
+      <span class="rep-role">City Council</span>
+      <a class="rep-phone" href="tel:+1${district.cityCouncil.phone.replace(/\D/g,'')}">${district.cityCouncil.phone}</a>
+    </div>`;
+  }
+  html += `<div class="rep-item">
+    <span style="font-size:12px; color: var(--ink-muted);">U.S. Senators Cantwell &amp; Murray serve all of WA.</span>
+    <a class="rep-phone" href="tel:+12022443441">(202) 224-3441 (Cantwell)</a>
+    <a class="rep-phone" href="tel:+12022242621">(202) 224-2621 (Murray)</a>
+  </div>`;
+
+  repsList.innerHTML = html;
+}
+
+// Enter key support
+document.getElementById('zip-input').addEventListener('keypress', (e) => {
+  if (e.key === 'Enter') lookupZip();
+});
+
+// ─── ISSUE RENDERING ───────────────────────────────────────────────────────────
+
+function renderIssues(filter = 'all') {
+  const container = document.getElementById('issues-container');
+  container.innerHTML = '';
+
+  const filtered = ISSUES.filter(issue => {
+    if (filter === 'all') return true;
+    if (filter === 'urgent') return issue.urgency === 'urgent';
+    if (filter === 'thanks') return issue.urgency === 'thanks';
+    const cats = Array.isArray(issue.category) ? issue.category : [issue.category];
+    return cats.includes(filter);
+  });
+
+  filtered.forEach(issue => {
+    const card = document.createElement('div');
+    card.className = 'issue-card';
+    card.id = `issue-${issue.id}`;
+
+    const scriptsHtml = issue.scripts.map((s, i) => `
+      <div class="call-target">
+        <div class="call-target-name">${s.target}</div>
+        ${s.phone ? `<a class="call-btn" href="tel:+1${s.phone.replace(/\D/g,'')}" onclick="openCallModal('${issue.id}', ${i})">
+          <span class="phone-icon">&#9742;</span> Call ${s.phone}
+        </a>` : `<button class="call-btn" onclick="openCallModal('${issue.id}', ${i})">
+          <span class="phone-icon">&#9742;</span> Find number above &#8593;
+        </button>`}
+      </div>
+      <div class="script-box">${s.script}</div>
+      ${s.note ? `<p class="script-note">${s.note}</p>` : ''}
+      ${i < issue.scripts.length - 1 ? '<hr style="border:none;border-top:1px solid var(--border);margin:1rem 0;">' : ''}
+    `).join('');
+
+    card.innerHTML = `
+      <div class="issue-header" onclick="toggleIssue('${issue.id}')">
+        <span class="urgency-badge urgency-${issue.urgency}">${issue.urgencyLabel}</span>
+        <div class="issue-title-block">
+          <div class="issue-title">${issue.title}</div>
+          <div class="issue-subtitle">${issue.subtitle}</div>
+        </div>
+        <span class="issue-chevron">&#9654;</span>
+      </div>
+      <div class="issue-body">
+        <div class="issue-tabs">
+          <div class="issue-tab active" onclick="switchTab('${issue.id}', 'context', this)">Context</div>
+          <div class="issue-tab" onclick="switchTab('${issue.id}', 'script', this)">Call scripts</div>
+        </div>
+        <div class="issue-panel active" id="panel-context-${issue.id}">
+          <div class="context-text">${issue.context}</div>
+        </div>
+        <div class="issue-panel" id="panel-script-${issue.id}">
+          ${scriptsHtml}
+          <p class="who-picks-up">&#9432; Who picks up? Usually a staff member or intern. They are professional, not scary. Just read the script.</p>
+        </div>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+
+  if (filtered.length === 0) {
+    container.innerHTML = '<p style="color:var(--ink-muted); font-size:13px; padding:1rem;">No issues match this filter.</p>';
+  }
+}
+
+function toggleIssue(id) {
+  const card = document.getElementById(`issue-${id}`);
+  card.classList.toggle('expanded');
+}
+
+function switchTab(issueId, tabName, el) {
+  const card = document.getElementById(`issue-${issueId}`);
+  card.querySelectorAll('.issue-tab').forEach(t => t.classList.remove('active'));
+  card.querySelectorAll('.issue-panel').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById(`panel-${tabName}-${issueId}`).classList.add('active');
+}
+
+function filterIssues(filter, el) {
+  document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  renderIssues(filter);
+}
+
+// ─── CALL LOGGING MODAL ───────────────────────────────────────────────────────
+
+let callCounts = JSON.parse(localStorage.getItem('wacalls-counts') || '{}');
+let currentIssue = null;
+
+function openCallModal(issueId, scriptIdx) {
+  currentIssue = issueId;
+  document.getElementById('modal-bg').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('modal-bg').classList.remove('open');
+  currentIssue = null;
+}
+
+function closeModalOnBg(e) {
+  if (e.target.id === 'modal-bg') closeModal();
+}
+
+function logCall(outcome) {
+  if (currentIssue) {
+    callCounts[currentIssue] = (callCounts[currentIssue] || 0) + 1;
+    localStorage.setItem('wacalls-counts', JSON.stringify(callCounts));
+    updateCallCount();
+  }
+  closeModal();
+  if (outcome === 'contacted') {
+    showToast('Nice work — that call will be counted!');
+  } else if (outcome === 'voicemail') {
+    showToast('Voicemail counts too. Thank you!');
+  } else {
+    showToast('Try again later — busy lines are common.');
+  }
+}
+
+function updateCallCount() {
+  const total = Object.values(callCounts).reduce((a, b) => a + b, 0);
+  if (total > 0) {
+    document.getElementById('issue-count').textContent = `${total} call${total !== 1 ? 's' : ''} logged — keep going!`;
+  }
+}
+
+// Simple toast
+function showToast(msg) {
+  const toast = document.createElement('div');
+  toast.style.cssText = 'position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--green);color:white;padding:10px 20px;border-radius:6px;font-size:13px;z-index:999;animation:fadeIn 0.2s;';
+  toast.textContent = msg;
+  document.body.appendChild(toast);
+  setTimeout(() => toast.remove(), 3000);
+}
+
+// ─── AI NEWS FEED ─────────────────────────────────────────────────────────────
+// Uses Anthropic API to get fresh, summarized WA policy news
+
+async function loadNews() {
+  const el = document.getElementById('news-content');
+  el.className = 'news-loading';
+  el.textContent = 'Fetching Washington news...';
+
+  try {
+    const response = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-20250514",
+        max_tokens: 800,
+        tools: [{ type: "web_search_20250305", name: "web_search" }],
+        messages: [{
+          role: "user",
+          content: `Search for the latest news (last 2 weeks) in Washington State on these topics: 
+1. DOL or driver license data sharing with ICE or immigration enforcement
+2. Affordable housing, rent, tenant protections in Seattle or WA state  
+3. Climate Commitment Act, carbon tax, or environmental regulations in WA
+4. Washington state income tax or tax policy
+5. Any other urgent civic issues affecting Washington residents
+
+Return ONLY a JSON array of 4-5 items. Each item: {"headline": "short headline", "summary": "1-2 sentence plain English summary relevant to calling elected officials", "topic": "immigration|housing|environment|economic|other"}. No markdown, no explanation, just the JSON array.`
+        }]
+      })
+    });
+
+    const data = await response.json();
+    const text = data.content
+      .filter(b => b.type === 'text')
+      .map(b => b.text)
+      .join('');
+
+    // Strip any markdown fences
+    const clean = text.replace(/```json|```/g, '').trim();
+    const items = JSON.parse(clean);
+
+    const topicColors = {
+      immigration: '#b83232',
+      housing: '#1a5c38',
+      environment: '#1a5c38',
+      economic: '#c97a1a',
+      other: '#4a4a4a'
+    };
+
+    el.className = '';
+    el.innerHTML = items.map(item => `
+      <div class="news-item">
+        <b style="color:${topicColors[item.topic] || '#4a4a4a'}">${item.headline}</b><br>
+        ${item.summary}
+      </div>
+    `).join('');
+
+  } catch (err) {
+    el.className = '';
+    el.innerHTML = `
+      <div class="news-item"><b>DOL data-sharing with ICE</b><br>Washington advocates pushing Governor to issue executive order blocking voluntary sharing of driver's license records.</div>
+      <div class="news-item"><b>Housing crisis continues</b><br>Seattle Comprehensive Plan update under debate — tenant advocates pushing for anti-displacement requirements alongside upzoning.</div>
+      <div class="news-item"><b>Climate Commitment Act</b><br>Industry groups maintaining pressure to weaken Washington's carbon cap-and-invest program amid legal challenges.</div>
+      <div class="news-item"><b>Tax fairness</b><br>Advocates renewing push for Working Families Tax Credit expansion and progressive revenue options in next legislative session.</div>
+    `;
+    console.warn('News API error, using fallback:', err);
+  }
+}
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+renderIssues();
+updateCallCount();
+loadNews();
+</script>
+</body>
+</html>
